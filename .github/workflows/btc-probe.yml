@@ -1,0 +1,11 @@
+name: BTC 시세 접속 확인 (1회 수동 실행)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: btc-runner}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: node probe.mjs
