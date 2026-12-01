@@ -1,0 +1,21 @@
+name: BTC 모의 매매 러너 (창 없이 15분마다)
+on:
+  schedule: [{cron: '*/15 * * * *'}]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: btc-paper, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: btc-runner}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: node run.mjs
+      - name: 상태 저장
+        working-directory: .
+        run: |
+          git config user.name "paper-runner"; git config user.email "paper-runner@users.noreply.github.com"
+          git add btc-runner/paper; git diff --cached --quiet || (git commit -m "btc paper: $(date -u +%F\ %H:%M)" && git pull --rebase -q && git push)
