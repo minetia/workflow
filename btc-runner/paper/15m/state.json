@@ -1,0 +1,25 @@
+{
+ "cfg": {
+  "tfSec": 900,
+  "W": 8,
+  "tpm": 2,
+  "pen": 0.001,
+  "margin": 1000,
+  "lev": 1,
+  "bal": 10000,
+  "TAKER": 0.00055,
+  "MAKER": 0.0002,
+  "mb": 3,
+  "longOnly": false,
+  "trend": false
+ },
+ "bal": 10000,
+ "pos": null,
+ "pend": null,
+ "lastChk": 1796135400,
+ "hist": [],
+ "log": [
+  "2026-12-01 14:56 시작 (15m · 출처 okx) — 이후 마감 봉부터 처리"
+ ],
+ "src": "okx"
+}
