@@ -4,13 +4,14 @@ import string
 import urllib.request
 import urllib.parse
 import json
+import os
 from .shared import auth_state
 from backend.security_enforcer import security_enforcer
 
 auth_bp = Blueprint('auth', __name__)
 
-# 🤖 제국 텔레그램 봇 설정 (실제 토큰 기입 필요)
-TELEGRAM_BOT_TOKEN = "8586852392:AAGiyKVi2CNQTT4eRlUVcESW8GBQgl6v_WA"
+# 🤖 제국 텔레그램 봇 설정 — 토큰은 환경변수 TELEGRAM_BOT_TOKEN 에서 읽음(저장소에 값 두지 않음)
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = "1107103330"
 
 @auth_bp.route('/')

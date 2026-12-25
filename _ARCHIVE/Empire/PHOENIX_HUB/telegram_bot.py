@@ -1,10 +1,11 @@
+import os
 # -*- coding: utf-8 -*-
 import requests
 
 class PhoenixMessenger:
     def __init__(self):
         self.name = "PHOENIX-Q [Messenger]"
-        self.token = "8555519110:AAG9oeqOxQxoMkt_g3DBLdop9GrkaVOad68"
+        self.token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
         self.chat_id = "1107103330"
         print(f"🛰️ [{self.name}] 통신 채널 준비 완료.")
 
